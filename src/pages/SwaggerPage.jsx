@@ -6,7 +6,6 @@ export default function SwaggerPage() {
   const [specUrl, setSpecUrl] = useState('/openapi.yaml')
 
   useEffect(() => {
-    // URL absoluta para que Swagger UI resuelva bien en Vite
     setSpecUrl(`${window.location.origin}/openapi.yaml`)
   }, [])
 

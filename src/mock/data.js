@@ -1,5 +1,3 @@
-/** Seed alineado al dominio Django de ComuniApp (catálogo comunitario). */
-
 export const categories = [
   { id: 1, name: 'Ficción', slug: 'ficcion' },
   { id: 2, name: 'No ficción', slug: 'no-ficcion' },
@@ -114,7 +112,6 @@ export const books = [
   },
 ]
 
-/** Usuario demo: demo@comuniapp.co / comuniapp123 */
 export const demoUser = {
   id: 1,
   email: 'demo@comuniapp.co',

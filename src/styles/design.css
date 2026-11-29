@@ -1,9 +1,6 @@
-/* ComuniApp — Design tokens (Figma UI Kit) */
-
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
 
 :root {
-  /* Colores */
   --primary: #1b6b5a;
   --primary-dark: #14503f;
   --primary-light: #e8f5f1;
@@ -18,7 +15,6 @@
   --badge-warning: #ca8a04;
   --border: #e2e8ed;
 
-  /* Espaciado */
   --space-4: 4px;
   --space-8: 8px;
   --space-12: 12px;
@@ -28,13 +24,11 @@
   --space-48: 48px;
   --space-64: 64px;
 
-  /* Radio */
   --radius-4: 4px;
   --radius-8: 8px;
   --radius-12: 12px;
   --radius-full: 9999px;
 
-  /* Tipografía — escalas */
   --font-family: "Inter", system-ui, -apple-system, sans-serif;
   --font-h1-size: 36px;
   --font-h1-weight: 700;
@@ -51,7 +45,6 @@
   --font-button-size: 16px;
   --font-button-weight: 600;
 
-  /* Layout */
   --navbar-height: 72px;
   --container-max: 1200px;
   --shadow-sm: 0 1px 2px color-mix(in srgb, var(--text-primary) 6%, transparent);
@@ -59,7 +52,6 @@
   --transition-fast: 150ms ease;
 }
 
-/* Reset mínimo */
 *,
 *::before,
 *::after {
@@ -102,7 +94,6 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
-/* Tipografía */
 h1,
 .h1 {
   font-size: var(--font-h1-size);
@@ -159,7 +150,6 @@ h4,
   border: 0;
 }
 
-/* Botones */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -214,7 +204,6 @@ h4,
   cursor: not-allowed;
 }
 
-/* Utilidades */
 .container {
   width: 100%;
   max-width: var(--container-max);
