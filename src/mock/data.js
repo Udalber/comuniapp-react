@@ -1,0 +1,138 @@
+/** Seed alineado al dominio Django de ComuniApp (catálogo comunitario). */
+
+export const categories = [
+  { id: 1, name: 'Ficción', slug: 'ficcion' },
+  { id: 2, name: 'No ficción', slug: 'no-ficcion' },
+  { id: 3, name: 'Académico', slug: 'academico' },
+  { id: 4, name: 'Infantil', slug: 'infantil' },
+  { id: 5, name: 'Historia', slug: 'historia' },
+]
+
+export const books = [
+  {
+    id: 1,
+    title: 'Cien años de soledad',
+    author: 'Gabriel García Márquez',
+    editorial: 'Editorial Sudamericana',
+    year: 1967,
+    isbn: '9780307474728',
+    price: 45000,
+    condition: 'bueno',
+    conditionLabel: 'Bueno',
+    categoryId: 1,
+    categorySlug: 'ficcion',
+    categoryName: 'Ficción',
+    description:
+      'Obra cumbre del realismo mágico. Edición de bolsillo en buen estado, con subrayados leves.',
+    slug: 'cien-anos-de-soledad-gabriel-garcia-marquez',
+    coverColor: '#1b6b5a',
+  },
+  {
+    id: 2,
+    title: 'El olvido que seremos',
+    author: 'Héctor Abad Faciolince',
+    editorial: 'Planeta',
+    year: 2006,
+    isbn: '9789584215574',
+    price: 38000,
+    condition: 'como_nuevo',
+    conditionLabel: 'Como nuevo',
+    categoryId: 2,
+    categorySlug: 'no-ficcion',
+    categoryName: 'No ficción',
+    description: 'Memoria familiar colombiana. Tapa blanda casi sin uso.',
+    slug: 'el-olvido-que-seremos-hector-abad',
+    coverColor: '#e07a5f',
+  },
+  {
+    id: 3,
+    title: 'Introducción a la ingeniería de software',
+    author: 'Alonso Amo, Martínez Normand y Segovia',
+    editorial: 'Delta',
+    year: 2005,
+    isbn: '9788496477001',
+    price: 52000,
+    condition: 'aceptable',
+    conditionLabel: 'Aceptable',
+    categoryId: 3,
+    categorySlug: 'academico',
+    categoryName: 'Académico',
+    description: 'Texto académico con marcas de uso en márgenes. Ideal para consulta.',
+    slug: 'introduccion-ingenieria-software',
+    coverColor: '#2d3748',
+  },
+  {
+    id: 4,
+    title: 'Alicia en el país de las maravillas',
+    author: 'Lewis Carroll',
+    editorial: 'Alma',
+    year: 2019,
+    isbn: '9788418008122',
+    price: 28000,
+    condition: 'nuevo',
+    conditionLabel: 'Nuevo',
+    categoryId: 4,
+    categorySlug: 'infantil',
+    categoryName: 'Infantil',
+    description: 'Edición ilustrada sin abrir el precinto interior.',
+    slug: 'alicia-pais-maravillas',
+    coverColor: '#05964a',
+  },
+  {
+    id: 5,
+    title: 'La vorágine',
+    author: 'José Eustasio Rivera',
+    editorial: 'Editorial Norma',
+    year: 2015,
+    isbn: '9789580451234',
+    price: 32000,
+    condition: 'bueno',
+    conditionLabel: 'Bueno',
+    categoryId: 5,
+    categorySlug: 'historia',
+    categoryName: 'Historia',
+    description: 'Clásico de la literatura colombiana sobre la Amazonía y la caucherías.',
+    slug: 'la-voragine-jose-eustasio-rivera',
+    coverColor: '#14503f',
+  },
+  {
+    id: 6,
+    title: 'Rayuela',
+    author: 'Julio Cortázar',
+    editorial: 'Alfaguara',
+    year: 2013,
+    isbn: '9788420471839',
+    price: 42000,
+    condition: 'como_nuevo',
+    conditionLabel: 'Como nuevo',
+    categoryId: 1,
+    categorySlug: 'ficcion',
+    categoryName: 'Ficción',
+    description: 'Novela experimental. Ejemplar limpio con sobrecubierta.',
+    slug: 'rayuela-julio-cortazar',
+    coverColor: '#718096',
+  },
+]
+
+/** Usuario demo: demo@comuniapp.co / comuniapp123 */
+export const demoUser = {
+  id: 1,
+  email: 'demo@comuniapp.co',
+  name: 'Lector Demo',
+  password: 'comuniapp123',
+}
+
+export const CONDITION_OPTIONS = [
+  { value: 'nuevo', label: 'Nuevo' },
+  { value: 'como_nuevo', label: 'Como nuevo' },
+  { value: 'bueno', label: 'Bueno' },
+  { value: 'aceptable', label: 'Aceptable' },
+]
+
+export function formatCop(value) {
+  return new Intl.NumberFormat('es-CO', {
+    style: 'currency',
+    currency: 'COP',
+    maximumFractionDigits: 0,
+  }).format(Number(value) || 0)
+}
