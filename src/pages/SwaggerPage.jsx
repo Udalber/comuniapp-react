@@ -3,10 +3,10 @@ import SwaggerUI from 'swagger-ui-react'
 import 'swagger-ui-react/swagger-ui.css'
 
 export default function SwaggerPage() {
-  const [specUrl, setSpecUrl] = useState('/openapi.yaml')
+  const [specUrl, setSpecUrl] = useState(`${import.meta.env.BASE_URL}openapi.yaml`)
 
   useEffect(() => {
-    setSpecUrl(`${window.location.origin}/openapi.yaml`)
+    setSpecUrl(new URL(`${import.meta.env.BASE_URL}openapi.yaml`, window.location.origin).href)
   }, [])
 
   return (
