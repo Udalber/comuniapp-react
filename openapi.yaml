@@ -1,0 +1,331 @@
+openapi: 3.0.3
+info:
+  title: ComuniApp API (mock)
+  description: |
+    API mock de ComuniApp — Librería Virtual Comunitaria (Bogotá).
+    Documentación para la Actividad 4 (REST + Swagger). Las peticiones
+    las consume el front con Axios; el adapter mock simula las respuestas.
+  version: 1.0.0
+  contact:
+    name: Ángel Udalber Rodríguez Moya
+servers:
+  - url: /api
+    description: Mock local (Axios adapter)
+tags:
+  - name: Auth
+  - name: Catalog
+  - name: Orders
+paths:
+  /categories:
+    get:
+      tags: [Catalog]
+      summary: Listar categorías
+      operationId: getCategories
+      responses:
+        '200':
+          description: Lista de categorías
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Category'
+  /books:
+    get:
+      tags: [Catalog]
+      summary: Listar libros con filtros
+      operationId: getBooks
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+          description: Búsqueda por título, autor o ISBN
+        - name: category
+          in: query
+          schema:
+            type: string
+          description: Slug de categoría
+        - name: condition
+          in: query
+          schema:
+            type: string
+            enum: [nuevo, como_nuevo, bueno, aceptable]
+      responses:
+        '200':
+          description: Libros filtrados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Book'
+  /books/{slug}:
+    get:
+      tags: [Catalog]
+      summary: Detalle de libro por slug
+      operationId: getBookBySlug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Libro encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Book'
+        '404':
+          description: No encontrado
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Registrar usuario
+      operationId: register
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Sesión creada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          description: Correo ya registrado
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Iniciar sesión
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Sesión
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '401':
+          description: Credenciales inválidas
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Cerrar sesión
+      operationId: logout
+      responses:
+        '200':
+          description: OK
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Sesión actual
+      operationId: me
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Sesión
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '401':
+          description: No autenticado
+  /auth/profile:
+    put:
+      tags: [Auth]
+      summary: Actualizar perfil
+      operationId: updateProfile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email]
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+      responses:
+        '200':
+          description: Usuario actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+  /orders:
+    get:
+      tags: [Orders]
+      summary: Pedidos del usuario autenticado
+      operationId: listOrders
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lista de pedidos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Order'
+    post:
+      tags: [Orders]
+      summary: Crear pedido (checkout)
+      operationId: createOrder
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '201':
+          description: Pedido creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '401':
+          description: No autenticado
+  /orders/{number}:
+    get:
+      tags: [Orders]
+      summary: Detalle de pedido por número
+      operationId: getOrder
+      parameters:
+        - name: number
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Pedido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '404':
+          description: No encontrado
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: mock-token
+  schemas:
+    Category:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        slug: { type: string }
+        bookCount: { type: integer }
+    Book:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        author: { type: string }
+        editorial: { type: string }
+        year: { type: integer }
+        isbn: { type: string }
+        price: { type: number }
+        condition: { type: string }
+        conditionLabel: { type: string }
+        categoryId: { type: integer }
+        categorySlug: { type: string }
+        categoryName: { type: string }
+        description: { type: string }
+        slug: { type: string }
+        coverColor: { type: string }
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+    Session:
+      type: object
+      properties:
+        token: { type: string }
+        user:
+          $ref: '#/components/schemas/User'
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+    RegisterRequest:
+      type: object
+      required: [name, email, password]
+      properties:
+        name: { type: string }
+        email: { type: string, format: email }
+        password: { type: string }
+    CreateOrderRequest:
+      type: object
+      required: [paymentMethod, shipping, items, subtotal, shippingCost, total]
+      properties:
+        paymentMethod:
+          type: string
+          enum: [pse, nequi, daviplata, card]
+        shipping:
+          type: object
+          properties:
+            line1: { type: string }
+            city: { type: string }
+            department: { type: string }
+            postalCode: { type: string }
+            phone: { type: string }
+            instructions: { type: string }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              bookId: { type: integer }
+              title: { type: string }
+              quantity: { type: integer }
+              price: { type: number }
+        subtotal: { type: number }
+        shippingCost: { type: number }
+        total: { type: number }
+    Order:
+      type: object
+      properties:
+        id: { type: integer }
+        number: { type: string }
+        userId: { type: integer }
+        status: { type: string }
+        statusLabel: { type: string }
+        paymentMethod: { type: string }
+        shipping: { type: object }
+        items: { type: array }
+        subtotal: { type: number }
+        shippingCost: { type: number }
+        total: { type: number }
+        createdAt: { type: string, format: date-time }
+        estimatedDelivery: { type: string, format: date }
